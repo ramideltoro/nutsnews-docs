@@ -11,7 +11,7 @@
   },
   "source": {
     "path": "NUTSNEWS_OBSERVABILITY_VPS.md",
-    "sha256": "c19886620f3bbca83e99ba19c128b848466a90fd57cfcd9ee423710719ad0126"
+    "sha256": "ea69f11921febeaf38d03fe37236d1374cb615d2d02dece503edaa816d247364"
   },
   "artifacts": {
     "simple_markdown": "audiences/simple/NUTSNEWS_OBSERVABILITY_VPS.md",
@@ -32,6 +32,7 @@
     "Verify the exact external alert routing and whether Grafana still uses the existing NutsNews operations email contact point.",
     "Verify the triage command set and service names: nutsnews-observability-monitor, nutsnews-observability-web, and nutsnews-observability-tunnel.",
     "Verify any wording around OpenAI HTTP 429 handling and provider-fallback behavior against current implementation.",
-    "Verify that the public heartbeat still returns only generic status and that Google identity verification is still required for access."
+    "Verify that the public heartbeat still returns only generic status and that Google identity verification is still required for access.",
+    "Verify the summary, seven-day publication chart, and RSS and resource charts render at phone widths."
   ]
 }

@@ -24,7 +24,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: c19886620f3bbca83e99ba19c128b848466a90fd57cfcd9ee423710719ad0126
+    technical_source_hash: ea69f11921febeaf38d03fe37236d1374cb615d2d02dece503edaa816d247364
 ---
 # NutsNews Observability VPS
 
@@ -58,16 +58,7 @@ The owner receives an email when any of these events occurs.
 - a check changes severity
 - a check recovers
 
-The daily report runs at 8:00 a.m. New York time. There is one report per local calendar date. Each report includes the following details.
-
-- recent articles
-- counts
-- provider evidence
-- RSS failures
-- backup status
-- recent incident changes
-
-During deployment, a first report and a live Home AI warning both reached the configured mailbox.
+The daily report runs at 8:00 a.m. New York time. There is one report per local calendar date. On your phone, the first section shows checks that need attention. The email then shows how many articles were published, along with charts for the past seven days, RSS feed success, disk use, and memory use. Details and incident changes are lower in the email. Charts do not require loading images.
 
 Publishing and the edge feed are considered degraded after six hours without fresh content and critical after twelve hours. The scheduler has its own 12-minute and 20-minute thresholds. This helps catch a pipeline that is still running but has stopped approving stories.
 

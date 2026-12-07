@@ -22,7 +22,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: c19886620f3bbca83e99ba19c128b848466a90fd57cfcd9ee423710719ad0126
+    technical_source_hash: ea69f11921febeaf38d03fe37236d1374cb615d2d02dece503edaa816d247364
 ---
 # NutsNews Observability VPS
 
@@ -30,7 +30,7 @@ wiki:
 
 ## Alerts and daily report
 
-The collector polls fast checks every 30 seconds. Backup telemetry and RSS source health update every five minutes. It emails the configured owner on a new warning or critical check, a severity change, or recovery. The daily report runs at 8:00 a.m. New York time, with one report per local calendar date. Each report includes recent articles, counts, provider evidence, RSS failures, backup status, and recent incident changes. A first report and a live Home AI warning both reached the configured mailbox during deployment.
+The collector polls fast checks every 30 seconds. Backup telemetry and RSS source health update every five minutes. It emails the configured owner on a new warning or critical check, a severity change, or recovery. The daily report runs at 8:00 a.m. New York time, with one report per local calendar date. The mobile-friendly HTML report leads with checks that need attention, publishing totals, a seven-day publishing chart in New York time, and bars for RSS success and VPS capacity. Detailed health checks, recent stories, and incident changes follow. The charts render from HTML without external images. Each report includes a readable plain-text version. A missing history query leaves the graph unavailable for that report.
 
 Publishing and the edge feed are degraded after six hours without fresh content and critical after twelve. The scheduler uses its own 12-minute and 20-minute thresholds. This catches a pipeline that is still running but has stopped approving stories. The OpenAI check detects HTTP 429 and other technical failures from real review records without submitting additional AI requests. When both provider paths fail, restore one provider and confirm that new stories reach the public feed. Review records created from provider failures can keep older candidates from being retried by the normal cycle.
 
