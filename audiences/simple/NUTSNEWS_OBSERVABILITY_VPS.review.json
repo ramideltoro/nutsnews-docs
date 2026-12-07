@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "state": "unreviewed",
+  "publishing": "allowed",
+  "generated_at": "2026-12-07T22:36:55.020Z",
+  "generator": {
+    "provider": "openai",
+    "api": "responses",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "store": false
+  },
+  "source": {
+    "path": "NUTSNEWS_OBSERVABILITY_VPS.md",
+    "sha256": "c19886620f3bbca83e99ba19c128b848466a90fd57cfcd9ee423710719ad0126"
+  },
+  "artifacts": {
+    "simple_markdown": "audiences/simple/NUTSNEWS_OBSERVABILITY_VPS.md",
+    "primary_diagram": "diagrams/NUTSNEWS_OBSERVABILITY_VPS.mmd",
+    "review_manifest": "audiences/simple/NUTSNEWS_OBSERVABILITY_VPS.review.json"
+  },
+  "accessibility": {
+    "title": "NutsNews observability signal and alert flow",
+    "description": "The VPS collector gathers production signals, updates the dashboard snapshot, and sends email. A Cloudflare Tunnel routes Google-authenticated dashboard traffic to the VPS. An external Grafana probe checks the heartbeat and routes separate alerts."
+  },
+  "review_notes": [
+    "Verify the availability and correctness of the repository link https://github.com/ramideltoro/nutsnews-observability.",
+    "Verify the Google OAuth redirect URI https://observability.nutsnews.com/api/auth/callback/google is still correct for the selected client.",
+    "Verify the thresholds and timing claims: fast checks every 30 seconds, backup/RSS updates every five minutes, daily report at 8:00 a.m. New York time, publishing degradation after 6/12 hours, scheduler thresholds of 12/20 minutes, and Grafana probing every two minutes from Ohio.",
+    "Verify the stated monitoring scope still includes the public site, feed API, publishing, Cloudflare Workers, production PostgreSQL, RSS sources, home AI reviewer, OpenAI fallback, and backend backups.",
+    "Verify the operational note that the system had about 60 GB free disk and 7.7 GB available RAM when installed, since this can change.",
+    "Verify the configuration and state paths under /etc/nutsnews-observability/ and /var/lib/nutsnews-observability/.",
+    "Verify the exact external alert routing and whether Grafana still uses the existing NutsNews operations email contact point.",
+    "Verify the triage command set and service names: nutsnews-observability-monitor, nutsnews-observability-web, and nutsnews-observability-tunnel.",
+    "Verify any wording around OpenAI HTTP 429 handling and provider-fallback behavior against current implementation.",
+    "Verify that the public heartbeat still returns only generic status and that Google identity verification is still required for access."
+  ]
+}
