@@ -23,7 +23,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: e7403af8360d73d62161eb9d42fb1a396a6afac77f3ac590c5c0d76495fa264b
+    technical_source_hash: 704adf69283f7c3bf4467977d3f5e17408442fb2afee72896c1f1723803b1a1c
 ---
 # NutsNews Observability VPS
 
