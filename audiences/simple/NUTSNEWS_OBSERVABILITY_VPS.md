@@ -11,10 +11,9 @@ wiki:
     file: diagrams/NUTSNEWS_OBSERVABILITY_VPS.mmd
     accTitle: NutsNews observability signal and alert flow
     accDescr: >-
-      The VPS collector gathers production signals, updates the dashboard
-      snapshot, and sends email. A Cloudflare Tunnel routes Google-authenticated
-      dashboard traffic to the VPS. An external Grafana probe checks the
-      heartbeat and routes separate alerts.
+      The VPS collector checks the publishing path and standby, updates the
+      dashboard, and sends email. A Cloudflare Tunnel routes authenticated
+      dashboard traffic. An external Grafana probe checks the heartbeat.
   status: draft
   collection: platform-and-data
   section: core-platform
@@ -24,7 +23,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: afe96ee8604eaec5809572fb43a63befa786dbd52bbe73ae462d01e1b0b777b6
+    technical_source_hash: 67016c5c0c9c2893638f12facaa23ca4e4d53797f145e397e63622104d529222
 ---
 # NutsNews Observability VPS
 
@@ -38,19 +37,18 @@ Observability checks these production components.
 
 - the public site
 - the feed API
-- publishing
+- publishing and whether new stories reach readers
+- the Vercel standby
 - Cloudflare Workers
 - production PostgreSQL
 - RSS sources
-- the home AI reviewer
+- the primary AI reviewer
 - the OpenAI fallback
 - backend backups
 
-The service had about 60 GB free disk and 7.7 GB available RAM when it was installed.
-
 ## Alerts and daily report
 
-The collector runs fast checks every 30 seconds. Backup telemetry and RSS source health update every five minutes.
+The collector runs fast checks every 30 seconds. Backup telemetry, RSS source health, translated feeds, standby readiness, the DNS failover heartbeat, and out-of-memory events update every five minutes. The dashboard shows open incidents first and groups repeated events in the incident history.
 
 The owner receives an email when any of these events occurs.
 
@@ -60,7 +58,7 @@ The owner receives an email when any of these events occurs.
 
 The daily report runs at 8:00 a.m. New York time. There is one report per local calendar date. On your phone, the first section shows checks that need attention. The email then shows how many articles were published, along with charts for the past seven days, RSS feed success, disk use, and memory use. Details and incident changes are lower in the email. Charts do not require loading images.
 
-Publishing and the edge feed are considered degraded after six hours without fresh content and critical after twelve hours. The scheduler has its own 12-minute and 20-minute thresholds. This helps catch a pipeline that is still running but has stopped approving stories.
+The publishing check warns after six hours without a new story and becomes critical after twelve. Separate checks track whether the newest story reaches the saved feed, public API, and all six Cloudflare edge languages. They warn after five minutes of publishing lag and become critical after fifteen. The English edge check confirms changes over three readings. RSS source coverage warns below 85% and becomes critical below 25%. The VPS memory check warns when the kernel kills a process and becomes critical if it happens more than once in 24 hours.
 
 The OpenAI check detects HTTP 429 and other technical failures from real review records without sending extra AI requests. When both provider paths fail, restore one provider and confirm that new stories reach the public feed. Review records created from provider failures can keep older candidates from being retried by the normal cycle.
 
@@ -95,8 +93,11 @@ The probe and its separate alert cover these failures.
 | --- | --- |
 | Website or article API fails | Compare the public homepage, public article API, origin readiness, and the independent Grafana public-availability signals |
 | Publishing is stale | Check scheduler and AI reviewer status. Confirm a fresh publication timestamp in the database and public API |
+| New stories are missing from the feed | Check whether the saved feed, public API, or Cloudflare edge feed is behind |
+| Vercel standby is unhealthy | Check the standby readiness response and the error shown in the dashboard |
+| RSS source coverage drops | Review the failed publishers and HTTP statuses shown in the dashboard |
 | OpenAI HTTP 429 | Check the fallback project's credits and limits. Confirm a later production review succeeds |
-| Home AI health fails | Check the home server and Cloudflare Tunnel. The fallback remains independently monitored |
+| Primary AI health fails | Check the reviewer, Ollama, and its Cloudflare Tunnel on the web VPS |
 | Monitor heartbeat fails | Check the monitor, dashboard, and tunnel services and the last persisted snapshot |
 | Report delivery fails | Check the monitor journal for email provider status and the queued outbox |
 
@@ -117,3 +118,11 @@ The monitor persists the latest snapshot, incident history, and email outbox und
 Keep that state during deployments so existing alerts and daily reports stay deduplicated.
 
 See the source repository for release installation and verification.
+
+## December 8, 2026 incident
+
+A new article was saved, but the Worker had too few requests left to run its combined feed refresh. The saved feed and reader caches were refreshed, and the article appeared on the homepage, public API, and edge feed. The Worker now reserves requests for the saved feed before publishing and updates caches separately.
+
+The primary AI reviewer moved from the offline home tunnel to the web VPS. A test review and translation both succeeded. The dashboard now checks that its model is reachable.
+
+The production web app had also hit its container memory limit on December 5. The infrastructure change gives the app more memory headroom. The dashboard now checks for new out-of-memory kills on the VPS.
