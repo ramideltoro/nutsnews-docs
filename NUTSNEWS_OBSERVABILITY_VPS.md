@@ -22,7 +22,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: ea69f11921febeaf38d03fe37236d1374cb615d2d02dece503edaa816d247364
+    technical_source_hash: afe96ee8604eaec5809572fb43a63befa786dbd52bbe73ae462d01e1b0b777b6
 ---
 # NutsNews Observability VPS
 
@@ -44,7 +44,7 @@ Use the following authorized redirect URI on the selected Google OAuth web clien
 https://observability.nutsnews.com/api/auth/callback/google
 ```
 
-Google Cloud must register this callback before the first sign-in can complete. During deployment the dashboard denied unauthenticated requests and rejected a forged callback.
+The production NutsNews OAuth client registered this redirect on December 8, 2026. Google accepted the redirect, the allowlisted owner reached the dashboard through Google sign-in, and a fresh unauthenticated request received HTTP 401.
 
 The external Grafana synthetic probe polls the heartbeat every two minutes from Ohio. Its separate alert uses the existing NutsNews operations email contact point. It covers an unavailable web process, stale collector output, sustained delivery failures, or missing external telemetry.
 

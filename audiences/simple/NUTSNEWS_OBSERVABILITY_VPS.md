@@ -24,7 +24,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: ea69f11921febeaf38d03fe37236d1374cb615d2d02dece503edaa816d247364
+    technical_source_hash: afe96ee8604eaec5809572fb43a63befa786dbd52bbe73ae462d01e1b0b777b6
 ---
 # NutsNews Observability VPS
 
@@ -76,7 +76,7 @@ Add the following URI to the authorized redirects for the existing NutsNews Goog
 https://observability.nutsnews.com/api/auth/callback/google
 ```
 
-Google Cloud must register the callback before the first sign-in can complete.
+The callback is registered in Google Cloud. The owner signed in to the dashboard successfully on December 8, 2026.
 
 ## External monitoring
 
