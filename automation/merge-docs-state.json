@@ -81,6 +81,11 @@
       "lastMergedAt": "2026-07-28T20:57:36Z",
       "lastPullNumber": 14,
       "lastMergeCommit": "43e7883554e250b2297d40266374cb4ff87d141c"
+    },
+    "ramideltoro/nutsnews-observability": {
+      "lastMergedAt": "2026-12-08T04:42:27.691Z",
+      "lastPullNumber": 0,
+      "lastMergeCommit": null
     }
   },
   "failures": {
