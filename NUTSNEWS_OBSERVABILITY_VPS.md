@@ -21,7 +21,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: 67016c5c0c9c2893638f12facaa23ca4e4d53797f145e397e63622104d529222
+    technical_source_hash: e7403af8360d73d62161eb9d42fb1a396a6afac77f3ac590c5c0d76495fa264b
 ---
 # NutsNews Observability VPS
 
@@ -84,3 +84,11 @@ The Worker now reserves budget for durable snapshot refresh before publishing. I
 The old home AI tunnel was offline, so `ai.nutsnews.com` now uses a dedicated tunnel to the web VPS. The reviewer and Ollama listen on loopback. The Ollama container is capped at three CPUs and 4,200 MB of memory. Review and translation smoke checks passed. The production Worker allows up to 28 seconds for this reviewer before using OpenAI. The service and tunnel load root-owned environment files under `/etc/nutsnews-article-ai/`. [Reviewer deployment files](https://github.com/ramideltoro/nutsnews-observability/tree/main/deploy/reviewer)
 
 The investigation found a December 5 memory-cgroup kill of the production Next.js process. The app had a 768 MiB hard limit and was using about 690 MiB. The infrastructure change raises the hard limit to 1,280 MiB with the existing 512 MiB reservation. Use the protected Ansible apply workflow, then verify the Docker limit and the primary `/readyz` response. To restore the previous limit, revert the infrastructure change and apply the reviewed revert through the same workflow. [Infrastructure change](https://github.com/ramideltoro/nutsnews-infra/pull/584)
+
+## December 8 translated feeds and RSS recovery
+
+An article reached the saved database feed and the first edge languages. Swiss German, German, and Greek stayed on the previous publication after the ingestion run exhausted its remaining subrequests. The three KV keys were backfilled from the saved feed. The controller now reconciles all six snapshots through a private Workers service binding on each enabled scheduled cycle. Reconciliation reads the saved feed, skips unchanged KV content, and honors the Worker write pause and edge publishing feature flag. It does not refresh the database snapshot or submit article reviews. [Worker change](https://github.com/ramideltoro/nutsnews-worker/pull/189)
+
+RSS health now persists before optional ingestion work and also persists when backpressure defers article review. This keeps actual publisher checks visible in the dashboard. Good News Network moved its Good Earth archive, and the Worker uses the publisher's current feed while retaining the existing source identity. The Worker reads the seven published Smithsonian feeds through an authenticated, allowlisted route on the web VPS. The service uses ordinary HTTPS, rejects unknown publisher paths, and limits response size and request time. Deploy the matching `local-ai-service/server.mjs` before the Worker depends on that route. [Good Earth archive](https://www.goodnewsnetwork.org/category/news/inspiring/earth/)
+
+The Vercel standby remained disabled. The protected redeploy reused the exact source already running on the primary VPS. Vercel rejected it while staging because the team exceeded Hobby fair-use limits. Watch the standby readiness warning until Vercel lifts the team block and a verified deployment is serving `/readyz`. [Vercel redeploy](https://github.com/ramideltoro/nutsnews/actions/runs/42763381106/attempts/2)

@@ -23,7 +23,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: 67016c5c0c9c2893638f12facaa23ca4e4d53797f145e397e63622104d529222
+    technical_source_hash: e7403af8360d73d62161eb9d42fb1a396a6afac77f3ac590c5c0d76495fa264b
 ---
 # NutsNews Observability VPS
 
@@ -126,3 +126,7 @@ A new article was saved, but the Worker had too few requests left to run its com
 The primary AI reviewer moved from the offline home tunnel to the web VPS. A test review and translation both succeeded. The dashboard now checks that its model is reachable.
 
 The production web app had also hit its container memory limit on December 5. The infrastructure change gives the app more memory headroom. The dashboard now checks for new out-of-memory kills on the VPS.
+
+Later on December 8, the Swiss German, German, and Greek feeds missed an update when the ingestion run ran short of requests. The feeds were restored from the saved database feed. A scheduled check now fills in any edge feeds the ingestion run left behind.
+
+The Worker now saves RSS check results even when it delays article review. It also uses Good News Network's current Good Earth feed and retrieves the seven Smithsonian feeds from the publishing VPS. The Vercel standby continues to show a warning because Vercel blocked the team's redeploy for exceeding Hobby fair-use limits.
