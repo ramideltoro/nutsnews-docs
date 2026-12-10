@@ -1,0 +1,17 @@
+flowchart TD
+  accTitle: NutsNews observability signal and alert flow
+  accDescr {
+    The VPS collector checks the publishing path and standby, updates the dashboard, and sends email. A Cloudflare Tunnel routes authenticated dashboard traffic. An external Grafana probe checks the heartbeat.
+  }
+  signals[Production services] --> collector[VPS collector]
+  feed[Published rows, saved feed, public API and edge] --> collector
+  standby[Vercel standby readiness] --> collector
+  reviewer[Primary AI model and OpenAI fallback] --> collector
+  collector --> snapshot[Health snapshot]
+  collector --> reports[Email reports and incident alerts]
+  owner[Owner with verified Google account] --> tunnel[Cloudflare Tunnel]
+  tunnel --> web[Private dashboard]
+  snapshot --> web
+  grafana[External Grafana probe] --> heartbeat[Public heartbeat]
+  heartbeat --> grafana
+  grafana --> alerts[Independent operations email]
