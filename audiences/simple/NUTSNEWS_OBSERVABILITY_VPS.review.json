@@ -11,7 +11,7 @@
   },
   "source": {
     "path": "NUTSNEWS_OBSERVABILITY_VPS.md",
-    "sha256": "704adf69283f7c3bf4467977d3f5e17408442fb2afee72896c1f1723803b1a1c"
+    "sha256": "78c162e8ba317e67a39dcbeff866067660716f22e52ee7858f5ab3ce462e23db"
   },
   "artifacts": {
     "simple_markdown": "audiences/simple/NUTSNEWS_OBSERVABILITY_VPS.md",
@@ -28,6 +28,7 @@
     "Verify the Vercel and RSS warning details, and confirm the publishing recovery from the linked Worker change.",
     "Verify OAuth, the independent heartbeat, daily report delivery and phone chart layout.",
     "Verify kernel OOM coverage and the protected web app memory limit change.",
-    "Verify the scheduled edge reconciliation, RSS persistence and scoped publisher fetch, and the Vercel fair-use rejection."
+    "Verify the scheduled edge reconciliation, RSS persistence and scoped publisher fetch, and the Vercel fair-use rejection.",
+    "Verify Cloudflare Email Service, the restricted sender and recipient, and retry receipts."
   ]
 }

@@ -21,7 +21,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: 704adf69283f7c3bf4467977d3f5e17408442fb2afee72896c1f1723803b1a1c
+    technical_source_hash: 78c162e8ba317e67a39dcbeff866067660716f22e52ee7858f5ab3ce462e23db
 ---
 # NutsNews Observability VPS
 
@@ -48,6 +48,10 @@ https://observability.nutsnews.com/api/auth/callback/google
 The production NutsNews OAuth client registered this redirect on December 8, 2026. Google accepted the redirect, the allowlisted owner reached the dashboard through Google sign-in, and a fresh unauthenticated request received HTTP 401.
 
 The external Grafana synthetic probe polls the heartbeat every two minutes from Ohio. Its separate alert uses the existing NutsNews operations email contact point. It covers an unavailable web process, stale collector output, sustained delivery failures, or missing external telemetry.
+
+### Email delivery
+
+The collector sends daily reports, incidents, and recoveries through Cloudflare Email Service. Its authenticated Worker accepts messages from the VPS and uses a send binding restricted to the observability sender and verified destination. The monitor credential lives in its root-owned `monitor.env` on the VPS. The Worker stores accepted message receipts for 24 hours, and the collector keeps pending messages in the existing outbox until Cloudflare accepts them. Sends to the verified destination are free. [Cloudflare pricing](https://developers.cloudflare.com/email-service/platform/pricing/)
 
 ## Triage
 

@@ -23,7 +23,7 @@ wiki:
     publishing: allowed
     reviewed_by: pending
     reviewed_on: pending
-    technical_source_hash: 704adf69283f7c3bf4467977d3f5e17408442fb2afee72896c1f1723803b1a1c
+    technical_source_hash: 78c162e8ba317e67a39dcbeff866067660716f22e52ee7858f5ab3ce462e23db
 ---
 # NutsNews Observability VPS
 
@@ -47,6 +47,8 @@ Observability checks these production components.
 - backend backups
 
 ## Alerts and daily report
+
+Cloudflare Email Service sends the daily report and incident alerts to the verified inbox. If Cloudflare cannot accept a message, the collector keeps it queued and tries again.
 
 The collector runs fast checks every 30 seconds. Backup telemetry, RSS source health, translated feeds, standby readiness, the DNS failover heartbeat, and out-of-memory events update every five minutes. The dashboard shows open incidents first and groups repeated events in the incident history.
 
