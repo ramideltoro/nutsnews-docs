@@ -294,6 +294,17 @@
       "lastFailedAt": "2026-08-21T19:05:03.650Z",
       "workflowRun": "32516547908",
       "runUrl": "https://github.com/ramideltoro/nutsnews-docs/actions/runs/32516547908"
+    },
+    "ramideltoro/nutsnews-observability": {
+      "headSha": "73bcecb77d1ed8e002d092cdeb2331477969bb58",
+      "pullNumbers": [
+        1
+      ],
+      "attempts": 1,
+      "blocked": false,
+      "lastFailedAt": "2026-12-12T20:05:40.331Z",
+      "workflowRun": "49014124731",
+      "runUrl": "https://github.com/ramideltoro/nutsnews-docs/actions/runs/49014124731"
     }
   }
 }
