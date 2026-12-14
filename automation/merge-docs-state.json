@@ -300,11 +300,11 @@
       "pullNumbers": [
         1
       ],
-      "attempts": 2,
-      "blocked": false,
-      "lastFailedAt": "2026-12-13T08:39:42.235Z",
-      "workflowRun": "49084790095",
-      "runUrl": "https://github.com/ramideltoro/nutsnews-docs/actions/runs/49084790095"
+      "attempts": 3,
+      "blocked": true,
+      "lastFailedAt": "2026-12-14T00:25:04.186Z",
+      "workflowRun": "49181724821",
+      "runUrl": "https://github.com/ramideltoro/nutsnews-docs/actions/runs/49181724821"
     }
   }
 }
