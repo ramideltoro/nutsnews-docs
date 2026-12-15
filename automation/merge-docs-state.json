@@ -296,15 +296,17 @@
       "runUrl": "https://github.com/ramideltoro/nutsnews-docs/actions/runs/32516547908"
     },
     "ramideltoro/nutsnews-observability": {
-      "headSha": "73bcecb77d1ed8e002d092cdeb2331477969bb58",
+      "headSha": "be87fbab7fd63d742ecd6d26b32cd94a953c3a72",
       "pullNumbers": [
-        1
+        1,
+        2,
+        3
       ],
-      "attempts": 3,
-      "blocked": true,
-      "lastFailedAt": "2026-12-14T00:25:04.186Z",
-      "workflowRun": "49181724821",
-      "runUrl": "https://github.com/ramideltoro/nutsnews-docs/actions/runs/49181724821"
+      "attempts": 1,
+      "blocked": false,
+      "lastFailedAt": "2026-12-15T10:33:39.964Z",
+      "workflowRun": "49503419557",
+      "runUrl": "https://github.com/ramideltoro/nutsnews-docs/actions/runs/49503419557"
     }
   }
 }
