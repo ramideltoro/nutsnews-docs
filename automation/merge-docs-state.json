@@ -302,11 +302,11 @@
         2,
         3
       ],
-      "attempts": 1,
+      "attempts": 2,
       "blocked": false,
-      "lastFailedAt": "2026-12-15T10:33:39.964Z",
-      "workflowRun": "49503419557",
-      "runUrl": "https://github.com/ramideltoro/nutsnews-docs/actions/runs/49503419557"
+      "lastFailedAt": "2026-12-16T05:21:46.192Z",
+      "workflowRun": "49718330910",
+      "runUrl": "https://github.com/ramideltoro/nutsnews-docs/actions/runs/49718330910"
     }
   }
 }
